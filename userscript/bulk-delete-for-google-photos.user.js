@@ -58,7 +58,7 @@
     'cestino', 'lixeira', 'lixo', 'kosz', 'koš', 'papperskorg', 'papirkurv', 'roskakori',
     'prügikast', 'šiukšliadėž', 'atkritn', 'kuk[aá]', 'co[șş]', 'otpad', 'smetnjak', 'çöp',
     'sampah', 'basurahan', 'thùng rác', 'корзин', 'кошик', 'кошче', 'отпад', 'κάδο', 'אשפה',
-    'المهملات', 'ट्रैश', 'ถังขยะ', 'ゴミ箱', '휴지통', '回收站', '垃圾桶'
+    'المهملات', 'ट्रैश', 'ถังขยะ', 'ゴミ箱', '휴지통', '回收站', '垃圾桶', '回收桶', '垃圾篓', '纸篓', '廢紙簍'
   ].join('|'), 'iu');
 
   // Verbs for emptying something. Alone they are harmless: "Clear selection"
@@ -67,14 +67,14 @@
     '\\bempty\\b', 'leegmaken', 'leeren', 'vider', 'vaciar', 'buid', 'svuota', 'esvaziar',
     'opróżnij', 'töm', 'tøm', 'tyhjennä', 'tühjenda', 'iztukš', 'ištušt', 'vyprázdn', 'ürít',
     'golește', 'isprazni', 'izprazni', 'испразн', 'изпразн', 'boşalt', 'kosongkan', 'dọn sạch',
-    'очист', 'спорожн', 'άδειασ', 'רוקן', 'إفراغ', 'खाली', 'ล้าง', 'を空', '비우기', '清空'
+    'очист', 'спорожн', 'άδειασ', 'רוקן', 'إفراغ', 'खाली', 'ล้าง', 'を空', '비우기', '清空', '腾空'
   ].join('|'), 'iu');
 
   // Words for deleting for good.
   const PERMANENT_WORDS = new RegExp([
     'permanen', 'forever', 'definitief', 'endgültig', 'définitiv', 'definitiv', 'trwale', 'trvale',
     'véglegesen', 'trajno', 'kalıcı', 'pysyvästi', 'lõplikult', 'neatgriezenisk', 'visam laikui',
-    'vĩnh viễn', 'навсегда', 'назавжди', 'οριστικ', 'לצמיתות', 'نهائي', '完全に削除', '영구', '永久'
+    'vĩnh viễn', 'навсегда', 'назавжди', 'οριστικ', 'לצמיתות', 'نهائي', '完全に削除', '영구', '永久', '彻底'
   ].join('|'), 'iu');
 
   // A button or a dialog that empties the trash or deletes for good. The tool
@@ -115,6 +115,41 @@
     'busy': 'It is already running.',
     'stopped': 'Stopped.'
   };
+
+  // Chinese for the panel, when the browser asks for it. The messages above
+  // stay the English default; the keys are the same.
+  const ZH = {
+    'unsupported-page': '请先打开 Google 相册的照片库或归档页。',
+    'no-account': '无法识别当前登录的 Google 账号。请刷新页面后重试。',
+    'close-popup': '请先关闭 Google 相册的弹出窗口，然后再开始。',
+    'page-changed': '页面或账号发生了变化，操作已停止。',
+    'bad-limit': '请输入正整数；留空表示全部。',
+    'clear-failed': '无法清除当前选择。请手动清除后再开始。',
+    'no-count': '无法读取 Google 已选择的照片数量，本批次未移动任何照片。为安全起见已停止，请检查是否仍有照片处于选中状态。',
+    'too-many': 'Google 选中的照片多于计划数量，本批次未移动任何照片。为安全起见已停止。',
+    'no-trash-button': '找不到"移至回收站"按钮。请检查是否仍有照片处于选中状态。',
+    'no-dialog': 'Google 没有响应"移至回收站"按钮。',
+    'unexpected-dialog': '打开了多个 Google 对话框，未进行确认。请检查页面。',
+    'unsafe-dialog': '该 Google 对话框涉及清空回收站或永久删除，未进行确认。',
+    'no-confirm-button': '在 Google 对话框中找不到确认按钮。本批次未移动任何照片。',
+    'no-effect': 'Google 对话框已关闭，但照片仍处于选中状态。本批次未移动任何照片。',
+    'trash-timeout': 'Google 处理移动照片的时间过长。请检查页面后重新开始。',
+    'not-removed': 'Google 没有移除上一批次的全部照片。请稍后重试。',
+    'busy': '已经在运行中。',
+    'stopped': '已停止。'
+  };
+
+  // The panel follows the browser language: Chinese when it asks for zh,
+  // English everywhere else.
+  function languageOf(root) {
+    const list = root && root.navigator && (root.navigator.languages || root.navigator.language);
+    const first = Array.isArray(list) ? list[0] : list;
+    return /^zh\b/i.test(String(first || '')) ? 'zh' : 'en';
+  }
+
+  function pick(lang, key) {
+    return lang === 'zh' ? (ZH[key] || MESSAGES[key]) : MESSAGES[key];
+  }
 
   class RunError extends Error {
     constructor(code, detail) {
@@ -195,7 +230,9 @@
       sleep: sleep,
       log: function () {},
       onProgress: function () {},
-      teach: null
+      teach: null,
+      // The panel's word list, for log lines in the panel's language.
+      say: UI.en
     }, options || {});
 
     let stopRequested = false;
@@ -212,13 +249,13 @@
     // it to come back instead of timing out.
     async function pauseWhileHidden(ignoreStop) {
       const phase = state.phase;
-      o.log('Paused: this tab is hidden. Keep it in front to continue.');
+      o.log(o.say.logPaused);
       progress('paused');
       while (adapter.isHidden()) {
         if (stopRequested && !ignoreStop) throw new RunError('stopped');
         await o.sleep(o.poll * 5);
       }
-      o.log('Continuing.');
+      o.log(o.say.logContinuing);
       progress(phase);
     }
 
@@ -333,8 +370,7 @@
 
       // Safety checks: Google's own count must be readable, and it may not
       // exceed what was planned or what this batch ticked.
-      o.log('Ticked ' + ids.length + ' photos. Google shows ' +
-        (counted ? counted + ' selected' : 'no count') + '.');
+      o.log(o.say.logTicked(ids.length, counted));
       if (!counted) {
         await clearSelection(true);
         throw new RunError('no-count');
@@ -425,7 +461,7 @@
         const confirm = taughtTrash ? null : adapter.findConfirmButton(dialog, trashLabel);
         if (confirm) {
           checkPlace();
-          o.log('Confirming with "' + adapter.labelOf(confirm) + '".');
+          o.log(o.say.logConfirming(adapter.labelOf(confirm)));
           if (!adapter.click(confirm)) throw new RunError('page-changed');
         } else if (o.teach) {
           try {
@@ -438,7 +474,7 @@
           }
           checkPlace();
         } else {
-          o.log('Dialog buttons: ' + adapter.buttonLabels(dialog).join(' | '));
+          o.log(o.say.logDialogButtons(adapter.buttonLabels(dialog).join(' | ')));
           adapter.cancelDialog(dialog);
           await o.sleep(o.settleDelay);
           await clearSelection(true);
@@ -512,7 +548,7 @@
           state.trashed += moved;
           state.batches++;
           progress('batch-done');
-          o.log('Batch ' + state.batches + ': moved ' + moved + ' photos, ' + state.trashed + ' in total.');
+          o.log(o.say.logBatch(state.batches, moved, state.trashed));
           if (state.trashed < limit && !stopRequested) await o.sleep(o.pauseBetweenBatches);
         }
         progress('done');
@@ -974,7 +1010,7 @@
   const STYLE = {
     panel: {
       position: 'fixed', right: '20px', bottom: '20px', zIndex: '2147483000',
-      font: '13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+      font: '13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif',
       color: '#e8eaed', textAlign: 'left', direction: 'ltr'
     },
     card: {
@@ -1021,7 +1057,7 @@
     }
   };
 
-  const PHASES = {
+  const PHASES_EN = {
     selecting: 'Selecting photos',
     checking: 'Checking the selection',
     trashing: 'Moving to the trash',
@@ -1032,21 +1068,123 @@
     done: 'Done',
     error: 'Stopped'
   };
+  const PHASES_ZH = {
+    selecting: '正在选择照片',
+    checking: '正在核对选择',
+    trashing: '正在移至回收站',
+    waiting: '正在等待 Google 响应',
+    verifying: '正在确认照片已移除',
+    paused: '标签页处于后台，已暂停。请保持该标签页在前台',
+    'batch-done': '准备下一批',
+    done: '已完成',
+    error: '已停止'
+  };
+
+  // Everything the panel says, outside the messages and the phases.
+  // rate(n) and count(n) fill in a number.
+  const UI = {
+    en: {
+      pill: 'Bulk Delete',
+      account: 'Account', page: 'Page', unknown: 'unknown', notSupported: 'not supported here',
+      library: 'Library', archive: 'Archive',
+      howMany: 'How many photos', all: 'all', leaveEmpty: 'Leave empty to move all of them.',
+      moveToTrash: 'Move to trash',
+      confirmAll: (a, w) => 'Move ALL photos from the ' + w + ' of ' + a + ' to the trash?',
+      confirmSome: (n, a, w) => 'Move ' + n + ' photos from the ' + w + ' of ' + a + ' to the trash?',
+      confirmHint: 'You can restore them from the trash for 30 days. Keep this tab open and in front while it runs.',
+      yes: 'Yes, move them', cancel: 'Cancel', stop: 'Stop', back: 'Back', hide: 'Hide',
+      stopping: 'Stopping after this step', starting: 'Starting',
+      movedSoFar: (n) => '. Moved so far: ' + n,
+      rate: (n) => ' (about ' + n + ' a minute)',
+      moved: (n, d) => 'Moved ' + n + ' photo' + (n === '1' ? '' : 's') + ' to the trash' + (d ? ' in ' + d : '') + '.',
+      nothingLeft: (w) => ' Nothing is left in your ' + w + '.',
+      foundNone: 'Found no photos to move here.',
+      stoppedPrefix: 'Stopped. ',
+      trashHint: 'They stay in the trash for 30 days. To delete them for good, empty the trash yourself. ',
+      openTrash: 'Open the trash',
+      forget: 'Forget learned buttons',
+      somethingWrong: 'Something went wrong.',
+      titleDone: (n) => 'done, ' + n + ' moved',
+      titleMoved: (n) => n + ' moved',
+      titleStarting: 'starting', titlePaused: 'paused', titleStopped: 'stopped',
+      titleMark: '[Bulk Delete: ', titlePrefix: '[Bulk Delete: ',
+      seconds: ' s', minutes: ' min',
+      teachTrash: 'I cannot find the trash button in this language. Click the trash button in the top bar of Google Photos once. I will remember it.',
+      teachConfirm: 'Click the button in the Google dialog that moves the photos to the trash. I will remember it.',
+      logStarted: (what, w, a) => 'Started: ' + what + ' in the ' + w + ' of ' + a + '.',
+      logAll: 'all photos', logPhotos: (n) => n + ' photos',
+      logTicked: (t, c) => 'Ticked ' + t + ' photos. Google shows ' + (c ? c + ' selected' : 'no count') + '.',
+      logConfirming: (l) => 'Confirming with "' + l + '".',
+      logDialogButtons: (l) => 'Dialog buttons: ' + l,
+      logBatch: (b, m, t) => 'Batch ' + b + ': moved ' + m + ' photos, ' + t + ' in total.',
+      logPaused: 'Paused: this tab is hidden. Keep it in front to continue.',
+      logContinuing: 'Continuing.',
+      logError: (m) => 'Error: ' + m,
+      logLearned: (k, l) => 'Learned the ' + k + ' button: "' + l + '".',
+      logKindTrash: 'trash', logKindConfirm: 'confirm',
+      allPhotos: 'all photos'
+    },
+    zh: {
+      pill: '批量删除',
+      account: '账号', page: '页面', unknown: '未知', notSupported: '此处不支持',
+      library: '照片库', archive: '归档',
+      howMany: '要移动多少张照片', all: '全部', leaveEmpty: '留空表示移动全部照片。',
+      moveToTrash: '移至回收站',
+      confirmAll: (a, w) => '将 ' + w + '（' + a + '）中的全部照片移至回收站？',
+      confirmSome: (n, a, w) => '将 ' + n + ' 张照片从' + w + '（' + a + '）移至回收站？',
+      confirmHint: '30 天内可以从回收站恢复。运行期间请保持此标签页打开并置于前台。',
+      yes: '是，移动它们', cancel: '取消', stop: '停止', back: '返回', hide: '隐藏',
+      stopping: '将在本步骤完成后停止', starting: '正在启动',
+      movedSoFar: (n) => '，已移动 ' + n + ' 张',
+      rate: (n) => '（约每分钟 ' + n + ' 张）',
+      moved: (n, d) => '已将 ' + n + ' 张照片移至回收站' + (d ? '，用时 ' + d : '') + '。',
+      nothingLeft: (w) => w + '中已没有照片。',
+      foundNone: '此处没有可移动的照片。',
+      stoppedPrefix: '已停止。',
+      trashHint: '照片会在回收站保留 30 天。如需彻底删除，请自行清空回收站。',
+      openTrash: '打开回收站',
+      forget: '忘记已学习的按钮',
+      somethingWrong: '出了点问题。',
+      titleDone: (n) => '完成，已移动 ' + n + ' 张',
+      titleMoved: (n) => '已移动 ' + n + ' 张',
+      titleStarting: '启动中', titlePaused: '已暂停', titleStopped: '已停止',
+      titleMark: '[批量删除：', titlePrefix: '[批量删除：',
+      seconds: ' 秒', minutes: ' 分钟',
+      teachTrash: '无法识别当前语言的"移至回收站"按钮。请点击一次 Google 相册顶部栏中的"移至回收站"按钮，我会记住它。',
+      teachConfirm: '请点击 Google 对话框中用于将照片移至回收站的按钮，我会记住它。',
+      logStarted: (what, w, a) => '已开始：将' + w + '（' + a + '）中的' + what + '移至回收站。',
+      logAll: '全部照片', logPhotos: (n) => n + ' 张照片',
+      logTicked: (t, c) => '已勾选 ' + t + ' 张。Google 显示' + (c ? '已选择 ' + c + ' 项' : '无法读取数量') + '。',
+      logConfirming: (l) => '正在点击"' + l + '"进行确认。',
+      logDialogButtons: (l) => '对话框按钮：' + l,
+      logBatch: (b, m, t) => '第 ' + b + ' 批：移动了 ' + m + ' 张，累计 ' + t + ' 张。',
+      logPaused: '已暂停：此标签页处于后台。请将其置于前台以继续。',
+      logContinuing: '继续运行。',
+      logError: (m) => '错误：' + m,
+      logLearned: (k, l) => '已学习' + k + '按钮："' + l + '"。',
+      logKindTrash: '"移至回收站"', logKindConfirm: '确认',
+      allPhotos: '全部照片'
+    }
+  };
 
   // Whole numbers with thousands separators: 2903 becomes "2,903".
   function formatNumber(n) {
     return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
-  function formatDuration(ms) {
+  function formatDuration(ms, lang) {
+    const t = UI[lang] || UI.en;
     const seconds = Math.max(1, Math.round(ms / 1000));
-    if (seconds < 60) return seconds + ' s';
-    return Math.round(seconds / 60) + ' min';
+    if (seconds < 60) return seconds + t.seconds;
+    return Math.round(seconds / 60) + t.minutes;
   }
 
   // options.path lets a demo or test page stand in for photos.google.com.
   function mountPanel(doc, win, options) {
     if (!doc.body || doc.getElementById(PANEL_ID)) return null;
+    const lang = languageOf(win);
+    const t = UI[lang];
+    const phases = lang === 'zh' ? PHASES_ZH : PHASES_EN;
     const store = createStore(win);
     const adapter = createDomAdapter(doc, win, store, options);
     let startedAt = 0;
@@ -1065,7 +1203,7 @@
     let lastSignature = '';
 
     const panel = h(doc, 'div', { id: PANEL_ID, style: STYLE.panel });
-    const pill = h(doc, 'button', { type: 'button', style: STYLE.pill, text: 'Bulk Delete' });
+    const pill = h(doc, 'button', { type: 'button', style: STYLE.pill, text: t.pill });
     const card = h(doc, 'div', { style: STYLE.card, role: 'region', 'aria-label': NAME });
     pill.addEventListener('click', function () { setCollapsed(false); });
     panel.appendChild(pill);
@@ -1099,26 +1237,26 @@
 
     function where() {
       const info = adapter.page();
-      return info.ok && info.kind === 'archive' ? 'Archive' : 'Library';
+      return info.ok && info.kind === 'archive' ? t.archive : t.library;
     }
 
     function fail(code) {
-      result = { ok: false, trashed: 0, reason: code, message: MESSAGES[code] };
+      result = { ok: false, trashed: 0, reason: code, message: pick(lang, code) };
       view = 'error';
       render();
     }
 
     // Progress in the tab title, so it shows in the tab strip too.
-    const TITLE_MARK = /^\[Bulk Delete[^\]]*\] /;
+    const TITLE_MARK = lang === 'zh' ? /^\[批量删除[^\]]*\] / : /^\[Bulk Delete[^\]]*\] /;
     function setTitle(text) {
       const base = doc.title.replace(TITLE_MARK, '');
-      doc.title = text ? '[Bulk Delete: ' + text + '] ' + base : base;
+      doc.title = text ? t.titlePrefix + text + '] ' + base : base;
     }
 
     function rateText(trashed) {
       const minutes = (Date.now() - startedAt) / 60000;
       if (!trashed || minutes < 0.2) return '';
-      return ' (about ' + formatNumber(trashed / minutes) + ' a minute)';
+      return t.rate(formatNumber(trashed / minutes));
     }
 
     // Asks the user to click a button once. Only a real click counts, only
@@ -1127,9 +1265,7 @@
     // the dialog. A click on the dialog's Cancel stops the run.
     function teach(kind, ctx) {
       return new Promise(function (resolve, reject) {
-        teachText = kind === 'trash'
-          ? 'I cannot find the trash button in this language. Click the trash button in the top bar of Google Photos once. I will remember it.'
-          : 'Click the button in the Google dialog that moves the photos to the trash. I will remember it.';
+        teachText = kind === 'trash' ? t.teachTrash : t.teachConfirm;
         render();
         function finish() {
           doc.removeEventListener('click', onClick, true);
@@ -1155,7 +1291,7 @@
           }
           if (!label || adapter.forbidden(label)) return;
           finish();
-          log('Learned the ' + kind + ' button: "' + label + '".');
+          log(t.logLearned(kind === 'trash' ? t.logKindTrash : t.logKindConfirm, label));
           render();
           resolve(label);
         }
@@ -1173,45 +1309,45 @@
       if (!confirmedPlace || !adapter.samePlace(confirmedPlace)) { fail('page-changed'); return; }
       view = 'running';
       result = null;
-      progressText = 'Starting';
+      progressText = t.starting;
       logLines.length = 0;
       startedAt = Date.now();
       render();
-      setTitle('starting');
+      setTitle(t.titleStarting);
       runner = createRunner(adapter, {
         log: log,
         teach: teach,
+        say: t,
         onProgress: function (s) {
-          progressText = (PHASES[s.phase] || s.phase) + '. Moved so far: ' + formatNumber(s.trashed) +
-            rateText(s.trashed) + '.';
+          progressText = (phases[s.phase] || s.phase) + '。' + t.movedSoFar(formatNumber(s.trashed)) +
+            rateText(s.trashed) + '。';
           if (progressEl) progressEl.textContent = progressText;
-          setTitle(s.phase === 'paused' ? 'paused' : formatNumber(s.trashed) + ' moved');
+          setTitle(s.phase === 'paused' ? t.titlePaused : t.titleMoved(formatNumber(s.trashed)));
         }
       });
-      log('Started: ' + (limit === Infinity ? 'all photos' : limit + ' photos') + ' in the ' + where() +
-        ' of ' + confirmedPlace.account + '.');
+      log(t.logStarted(limit === Infinity ? t.logAll : t.logPhotos(limit), where(), confirmedPlace.account));
       runner.run(limit, confirmedPlace).then(function (res) {
         result = { ok: true, trashed: res.trashed, reason: res.reason, ms: Date.now() - startedAt };
         view = 'done';
         render();
-        setTitle('done, ' + formatNumber(res.trashed) + ' moved');
+        setTitle(t.titleDone(formatNumber(res.trashed)));
       }, function (err) {
         const code = err && err.code ? err.code : 'unknown';
         result = {
           ok: code === 'stopped', trashed: err && err.trashed ? err.trashed : 0, reason: code,
-          message: err && err.message, ms: Date.now() - startedAt
+          message: pick(lang, code), ms: Date.now() - startedAt
         };
         view = code === 'stopped' ? 'done' : 'error';
-        if (code !== 'stopped') log('Error: ' + (err && err.message ? err.message : String(err)));
+        if (code !== 'stopped') log(t.logError(pick(lang, code)));
         render();
-        setTitle('stopped');
+        setTitle(t.titleStopped);
       });
     }
 
     function stop() {
       if (runner) runner.stop();
       if (pendingTeach) pendingTeach();
-      progressText = 'Stopping after this step';
+      progressText = t.stopping;
       if (progressEl) progressEl.textContent = progressText;
     }
 
@@ -1233,33 +1369,33 @@
     }
 
     function trashLink() {
-      return h(doc, 'a', { href: trashUrl(), style: STYLE.link, text: 'Open the trash' });
+      return h(doc, 'a', { href: trashUrl(), style: STYLE.link, text: t.openTrash });
     }
 
     function body() {
       const info = adapter.page();
       const email = adapter.account();
       const parts = [
-        row('Account', email || 'unknown'),
-        row('Page', info.ok ? where() : 'not supported here')
+        row(t.account, email || t.unknown),
+        row(t.page, info.ok ? where() : t.notSupported)
       ];
 
       if (view === 'idle') {
         // A text box, not a number box: a number box reports "5-" as empty,
         // and empty means all.
         const input = h(doc, 'input', {
-          type: 'text', inputmode: 'numeric', autocomplete: 'off', placeholder: 'all',
-          'aria-label': 'How many photos', style: STYLE.input
+          type: 'text', inputmode: 'numeric', autocomplete: 'off', placeholder: t.all,
+          'aria-label': t.howMany, style: STYLE.input
         });
         input.value = limitValue;
         input.addEventListener('input', function () { limitValue = input.value; });
         parts.push(
-          h(doc, 'label', { style: STYLE.label, text: 'How many photos' }),
+          h(doc, 'label', { style: STYLE.label, text: t.howMany }),
           input,
-          h(doc, 'p', { style: STYLE.hint, text: 'Leave empty to move all of them.' }),
+          h(doc, 'p', { style: STYLE.hint, text: t.leaveEmpty }),
           h(doc, 'div', { style: STYLE.buttons }, [
-            button('Move to trash', STYLE.primary, function () {
-              if (parseLimit(limitValue) === null) { inputError = MESSAGES['bad-limit']; render(); return; }
+            button(t.moveToTrash, STYLE.primary, function () {
+              if (parseLimit(limitValue) === null) { inputError = pick(lang, 'bad-limit'); render(); return; }
               inputError = '';
               if (!adapter.page().ok) { fail('unsupported-page'); return; }
               if (!adapter.account()) { fail('no-account'); return; }
@@ -1271,18 +1407,20 @@
           ])
         );
         if (inputError) parts.push(h(doc, 'p', { style: STYLE.error, text: inputError }));
-        if (!info.ok) parts.push(h(doc, 'p', { style: STYLE.hint, text: MESSAGES['unsupported-page'] }));
+        if (!info.ok) parts.push(h(doc, 'p', { style: STYLE.hint, text: pick(lang, 'unsupported-page') }));
       }
 
       if (view === 'confirm') {
         const limit = parseLimit(limitValue);
-        const what = limit === Infinity ? 'ALL photos' : limit + ' photo' + (limit === 1 ? '' : 's');
+        const what = limit === Infinity
+          ? t.confirmAll(confirmedPlace.account, where())
+          : t.confirmSome(limit, confirmedPlace.account, where());
         parts.push(
-          h(doc, 'p', { style: STYLE.message, text: 'Move ' + what + ' from the ' + where() + ' of ' + confirmedPlace.account + ' to the trash?' }),
-          h(doc, 'p', { style: STYLE.hint, text: 'You can restore them from the trash for 30 days. Keep this tab open and in front while it runs.' }),
+          h(doc, 'p', { style: STYLE.message, text: what }),
+          h(doc, 'p', { style: STYLE.hint, text: t.confirmHint }),
           h(doc, 'div', { style: STYLE.buttons }, [
-            button('Yes, move them', STYLE.primary, start),
-            button('Cancel', STYLE.secondary, function () { view = 'idle'; render(); })
+            button(t.yes, STYLE.primary, start),
+            button(t.cancel, STYLE.secondary, function () { view = 'idle'; render(); })
           ])
         );
       }
@@ -1291,33 +1429,32 @@
         progressEl = h(doc, 'p', { style: STYLE.message, text: progressText });
         parts.push(progressEl);
         if (teachText) parts.push(h(doc, 'p', { style: STYLE.error, text: teachText }));
-        parts.push(h(doc, 'div', { style: STYLE.buttons }, [button('Stop', STYLE.secondary, stop)]));
+        parts.push(h(doc, 'div', { style: STYLE.buttons }, [button(t.stop, STYLE.secondary, stop)]));
       } else {
         progressEl = null;
       }
 
       if (view === 'done' || view === 'error') {
         const moved = result && result.trashed ? result.trashed : 0;
-        let text = 'Moved ' + formatNumber(moved) + ' photo' + (moved === 1 ? '' : 's') + ' to the trash' +
-          (moved && result.ms ? ' in ' + formatDuration(result.ms) : '') + '.';
+        let text = t.moved(formatNumber(moved), moved && result.ms ? formatDuration(result.ms, lang) : '');
         if (result && result.reason === 'empty') {
-          text = moved ? text + ' Nothing is left in your ' + where() + '.' : 'Found no photos to move here.';
+          text = moved ? text + t.nothingLeft(where()) : t.foundNone;
         }
-        if (result && result.reason === 'stopped') text = 'Stopped. ' + text;
+        if (result && result.reason === 'stopped') text = t.stoppedPrefix + text;
         if (view === 'error') {
-          parts.push(h(doc, 'p', { style: STYLE.error, text: (result && result.message) || 'Something went wrong.' }));
+          parts.push(h(doc, 'p', { style: STYLE.error, text: (result && result.message) || t.somethingWrong }));
           if (moved) parts.push(h(doc, 'p', { style: STYLE.message, text: text }));
         } else {
           parts.push(h(doc, 'p', { style: STYLE.message, text: text }));
         }
         if (moved) {
           parts.push(h(doc, 'p', { style: STYLE.hint }, [
-            'They stay in the trash for 30 days. To delete them for good, empty the trash yourself. ',
+            t.trashHint,
             trashLink()
           ]));
         }
         parts.push(h(doc, 'div', { style: STYLE.buttons }, [
-          button('Back', STYLE.secondary, function () { view = 'idle'; setTitle(null); render(); })
+          button(t.back, STYLE.secondary, function () { view = 'idle'; setTitle(null); render(); })
         ]));
       }
 
@@ -1329,7 +1466,7 @@
       }
 
       const footerLeft = adapter.hasLearned() && view !== 'running'
-        ? button('Forget learned buttons', STYLE.link, function () { adapter.forget(); render(); })
+        ? button(t.forget, STYLE.link, function () { adapter.forget(); render(); })
         : h(doc, 'span', { text: '' });
       parts.push(h(doc, 'div', { style: STYLE.footer }, [
         footerLeft,
@@ -1353,7 +1490,7 @@
         h(doc, 'span', { style: STYLE.title, text: NAME }),
         view === 'running' || view === 'confirm'
           ? h(doc, 'span', { text: '' })
-          : button('Hide', STYLE.link, function () { setCollapsed(true); })
+          : button(t.hide, STYLE.link, function () { setCollapsed(true); })
       ]);
       card.replaceChildren.apply(card, [header].concat(body()));
       if (logEl) logEl.scrollTop = logEl.scrollHeight;
@@ -1397,6 +1534,8 @@
     EMPTY_WORDS: EMPTY_WORDS,
     PERMANENT_WORDS: PERMANENT_WORDS,
     MESSAGES: MESSAGES,
+    UI: UI,
+    languageOf: languageOf,
     RunError: RunError,
     forbidden: forbidden,
     bodyForbidden: bodyForbidden,

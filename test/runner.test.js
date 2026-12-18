@@ -220,6 +220,37 @@ test('a body line about how the trash works does not block the dialog, a delete-
   assert.equal(FPR.forbidden('Permanently delete from trash?'), true);
 });
 
+test('Chinese labels: the trash button is found, emptying and deleting for good are refused', () => {
+  ['移至回收站', '移到回收站', '移至垃圾桶', '移到垃圾桶', '删除', '清除所选内容', '取消'].forEach((label) =>
+    assert.ok(!FPR.forbidden(label), 'allowed: ' + label));
+  ['移至回收站', '移到回收站', '移至垃圾桶'].forEach((label) =>
+    assert.ok(FPR.TRASH_WORDS.test(label), 'a trash word: ' + label));
+  ['清空回收站', '清空垃圾桶', '永久删除', '彻底删除'].forEach((label) =>
+    assert.ok(FPR.forbidden(label), 'forbidden: ' + label));
+  // The body of Google's Chinese trash dialog may mention the trash; that alone is fine.
+  assert.equal(FPR.bodyForbidden('回收站中的项目会在 30 天后永久删除。'), false);
+  assert.equal(FPR.bodyForbidden('这些照片将被永久删除。'), true);
+  assert.equal(FPR.parseCount('已选择 1,250 项'), 1250);
+  assert.equal(FPR.parseCount('已选择 250 项'), 250);
+});
+
+test('the panel language follows the browser: zh for Chinese, en everywhere else', () => {
+  assert.equal(FPR.languageOf({ navigator: { languages: ['zh-CN', 'zh', 'en'] } }), 'zh');
+  assert.equal(FPR.languageOf({ navigator: { languages: ['zh-Hant-TW'] } }), 'zh');
+  assert.equal(FPR.languageOf({ navigator: { language: 'zh-CN' } }), 'zh');
+  assert.equal(FPR.languageOf({ navigator: { languages: ['en-US', 'zh'] } }), 'en');
+  assert.equal(FPR.languageOf({ navigator: { language: 'nl-NL' } }), 'en');
+  assert.equal(FPR.languageOf({}), 'en');
+  // Every Chinese message and UI string has an English twin, so nothing falls back to a key.
+  Object.keys(FPR.MESSAGES).forEach((key) => assert.ok(FPR.UI.zh[key] || FPR.MESSAGES[key], key));
+  Object.keys(FPR.UI.en).forEach((key) => {
+    assert.ok(FPR.UI.zh[key] !== undefined, 'UI.zh.' + key);
+    assert.equal(typeof FPR.UI.zh[key], typeof FPR.UI.en[key], 'same type for ' + key);
+  });
+  assert.equal(FPR.UI.zh.logBatch(2, 250, 500), '第 2 批：移动了 250 张，累计 500 张。');
+  assert.equal(FPR.UI.en.logBatch(2, 250, 500), 'Batch 2: moved 250 photos, 500 in total.');
+});
+
 test('moves exactly the requested number, in batches no larger than asked', async () => {
   const lib = fakeLibrary({ total: 100 });
   const res = await runnerFor(lib, { batchSize: 3 }).run(7);

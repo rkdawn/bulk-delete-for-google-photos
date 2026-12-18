@@ -433,10 +433,12 @@
     await wait(100);
     FPR.mountPanel(document, window, { path: () => fx.path });
     const panel = document.getElementById('bulk-delete-for-google-photos');
-    const buttonNamed = (text) => Array.from(panel.querySelectorAll('button')).find((b) => b.textContent === text);
-    const press = (text) => {
-      const b = buttonNamed(text);
-      if (!b) throw new Error('no "' + text + '" button in the panel; it shows: ' + panel.textContent.slice(0, 160));
+    const zh = FPR.languageOf(window) === 'zh';
+    // The panel speaks the browser's language, so the test asks for either.
+    const T = zh ? FPR.UI.zh : FPR.UI.en;
+    const press = (key) => {
+      const b = Array.from(panel.querySelectorAll('button')).find((x) => x.textContent === T[key]);
+      if (!b) throw new Error('no "' + T[key] + '" button in the panel; it shows: ' + panel.textContent.slice(0, 160));
       b.click();
     };
     const typeLimit = (text) => {
@@ -447,41 +449,45 @@
     const baseTitle = document.title;
 
     typeLimit('5-');
-    press('Move to trash');
+    press('moveToTrash');
     await wait(50);
-    if (!/whole number/.test(panel.textContent)) problems.push('a typo showed no error');
-    if (buttonNamed('Yes, move them')) problems.push('a typo reached the confirm step');
+    if (!/whole number|正整数/.test(panel.textContent)) problems.push('a typo showed no error');
+    if (panel.textContent.includes(T.yes)) problems.push('a typo reached the confirm step');
 
     typeLimit('');
-    press('Move to trash');
+    press('moveToTrash');
     await wait(50);
-    if (!/Move ALL photos from the Library of someone@example.com/.test(panel.textContent)) {
+    const expectedConfirm = T.confirmAll('someone@example.com', T.library);
+    if (!panel.textContent.includes(expectedConfirm)) {
       problems.push('confirm text: ' + panel.textContent.slice(0, 160));
     }
     fx.path = '/archive';
     await wait(1500);
-    if (buttonNamed('Yes, move them')) {
+    if (panel.textContent.includes(T.yes)) {
       problems.push('the confirm step survived a page change');
       return;
     }
     fx.path = '/';
     await wait(1500);
 
-    press('Move to trash');
+    press('moveToTrash');
     await wait(50);
-    press('Yes, move them');
+    press('yes');
+    const doneText = T.moved('30', '1' + T.seconds).replace('1', '\\d+') + T.nothingLeft(T.library);
     let sawProgressTitle = false;
-    for (let i = 0; i < 600 && !/Nothing is left/.test(panel.textContent); i++) {
-      if (/^\[Bulk Delete: \d+ moved\] /.test(document.title)) sawProgressTitle = true;
+    for (let i = 0; i < 600 && !panel.textContent.includes(T.nothingLeft(T.library)); i++) {
+      if (new RegExp('^\\' + T.titleMoved('\\d+').replace(/[()]/g, '\\$&') + '\\] ').test(document.title)) {
+        sawProgressTitle = true;
+      }
       await wait(250);
     }
-    if (!/Moved 30 photos to the trash in \d+ s\. Nothing is left in your Library\./.test(panel.textContent)) {
+    if (!(new RegExp(doneText).test(panel.textContent))) {
       problems.push('done text: ' + panel.textContent.slice(0, 200));
     }
     if (fx.photos.length !== 0) problems.push(fx.photos.length + ' photos left');
-    if (document.title !== '[Bulk Delete: done, 30 moved] ' + baseTitle) problems.push('title when done: ' + document.title);
+    if (document.title !== T.titlePrefix + T.titleDone('30') + '] ' + baseTitle) problems.push('title when done: ' + document.title);
     if (!sawProgressTitle && fx.trashClicks > 1) problems.push('no progress in the title');
-    press('Back');
+    press('back');
     await wait(50);
     if (document.title !== baseTitle) problems.push('title not restored: ' + document.title);
     if (fx.groupClicks || fx.decoyClicks || fx.emptyClicks) problems.push('clicked something it must not');
