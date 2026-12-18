@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10-zh (2026-12-19)
+
+- New: a panel in Simplified Chinese. The panel, the messages, the tab title and the log follow the browser language. They are Chinese when the browser lists Chinese among its languages, and English everywhere else.
+- The word lists that refuse buttons and dialogs know more Chinese words for the trash, for emptying it and for deleting for good. Before, one Chinese word for deleting for good was missing from the list.
+- The internal version stays 1.1.0, the same as upstream.
+
 ## 1.1.0 (2026-09-25)
 
 - The extension has a toolbar button. It opens Google Photos in a new tab. On a Google Photos tab it shows the panel instead, also after you hid it.

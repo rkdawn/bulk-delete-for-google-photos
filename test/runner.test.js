@@ -234,12 +234,15 @@ test('Chinese labels: the trash button is found, emptying and deleting for good 
   assert.equal(FPR.parseCount('已选择 250 项'), 250);
 });
 
-test('the panel language follows the browser: zh for Chinese, en everywhere else', () => {
+test('the panel language follows the browser: zh when Chinese is listed, en everywhere else', () => {
   assert.equal(FPR.languageOf({ navigator: { languages: ['zh-CN', 'zh', 'en'] } }), 'zh');
   assert.equal(FPR.languageOf({ navigator: { languages: ['zh-Hant-TW'] } }), 'zh');
   assert.equal(FPR.languageOf({ navigator: { language: 'zh-CN' } }), 'zh');
-  assert.equal(FPR.languageOf({ navigator: { languages: ['en-US', 'zh'] } }), 'en');
+  // Chinese anywhere in the list counts: the browser's order is not the user's preference.
+  assert.equal(FPR.languageOf({ navigator: { languages: ['en-US', 'zh-CN'] } }), 'zh');
+  assert.equal(FPR.languageOf({ navigator: { languages: ['en-US', 'ja-JP'] } }), 'en');
   assert.equal(FPR.languageOf({ navigator: { language: 'nl-NL' } }), 'en');
+  assert.equal(FPR.languageOf({ navigator: { languages: [] } }), 'en');
   assert.equal(FPR.languageOf({}), 'en');
   // Every Chinese message and UI string has an English twin, so nothing falls back to a key.
   Object.keys(FPR.MESSAGES).forEach((key) => assert.ok(FPR.UI.zh[key] || FPR.MESSAGES[key], key));

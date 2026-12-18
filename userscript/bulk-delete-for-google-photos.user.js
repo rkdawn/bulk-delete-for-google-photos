@@ -139,12 +139,14 @@
     'stopped': '已停止。'
   };
 
-  // The panel follows the browser language: Chinese when it asks for zh,
-  // English everywhere else.
+  // The panel follows the browser language: Chinese when the browser lists
+  // Chinese anywhere, English everywhere else. A user who keeps Chinese in
+  // the list prefers Chinese, whatever order the browser sorts the list in.
   function languageOf(root) {
-    const list = root && root.navigator && (root.navigator.languages || root.navigator.language);
-    const first = Array.isArray(list) ? list[0] : list;
-    return /^zh\b/i.test(String(first || '')) ? 'zh' : 'en';
+    const nav = root && root.navigator;
+    if (!nav) return 'en';
+    const list = Array.isArray(nav.languages) ? nav.languages : [nav.language];
+    return list.some(function (code) { return /^zh\b/i.test(String(code || '')); }) ? 'zh' : 'en';
   }
 
   function pick(lang, key) {
