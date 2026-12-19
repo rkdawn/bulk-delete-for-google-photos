@@ -1,39 +1,39 @@
-name: Feature request
-description: Suggest an idea, or ask for better support of your language.
+name: 功能建议
+description: 提出想法，或希望更好地支持你的语言。
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Ideas are welcome. Some are out of scope on purpose, to keep your photos and your data safe:
+        欢迎提出想法。为了保护你的照片和数据，有些功能有意不做：
 
-        - emptying the trash, or deleting anything for good
-        - network requests, tracking, accounts or payments
-        - extra browser permissions
+        - 清空回收站，或永久删除任何内容
+        - 网络请求、跟踪、账号或付费
+        - 额外的浏览器权限
 
   - type: textarea
     id: problem
     attributes:
-      label: What do you want to do?
-      description: The problem you want solved, in your own words.
+      label: 你想做什么？
+      description: 用你自己的话描述想解决的问题。
     validations:
       required: true
 
   - type: textarea
     id: idea
     attributes:
-      label: How could it work?
-      description: Optional. Your idea for the panel or the steps.
+      label: 可以怎么实现？
+      description: 可选。你对面板或操作步骤的想法。
 
   - type: input
     id: language
     attributes:
-      label: Google Photos interface language
-      description: Optional. Fill this in when the idea is about a language.
-      placeholder: English (United States)
+      label: Google 相册界面语言
+      description: 可选。当建议与语言有关时填写。
+      placeholder: 简体中文
 
   - type: textarea
     id: context
     attributes:
-      label: Anything else
-      description: Optional. Links, screenshots or examples. Hide your email address and your photos first.
+      label: 其他信息
+      description: 可选。链接、截图或示例。请先遮住邮箱地址和照片。

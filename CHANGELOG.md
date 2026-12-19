@@ -1,12 +1,14 @@
-# Changelog
+# 更新日志
 
-## 1.10-zh (2026-12-19)
+## 1.10 中文版（2026-12-19）
 
-- New: a panel in Simplified Chinese. The panel, the messages, the tab title and the log follow the browser language. They are Chinese when the browser lists Chinese among its languages, and English everywhere else.
-- The word lists that refuse buttons and dialogs know more Chinese words for the trash, for emptying it and for deleting for good. Before, one Chinese word for deleting for good was missing from the list.
-- The internal version stays 1.1.0, the same as upstream.
+- 新增：简体中文界面。面板、提示、标签页标题和日志跟随浏览器语言，浏览器语言列表中有中文时显示中文，其他情况显示英文。
+- 补全中文安全词，拦截“彻底删除”“清空垃圾桶”“腾空”等永久删除或清空回收站的按钮和对话框。原版词表缺少“彻底”一词。
+- 扩展名称、描述和工具栏提示改为中文。用户脚本的名称和描述也是中文。
+- 仓库首页、问题反馈表单和更新日志改为中文。
+- 内部版本号与上游保持一致，仍为 1.1.0。
 
-## 1.1.0 (2026-09-25)
+## 1.1.0（2026-09-25）
 
 - The extension has a toolbar button. It opens Google Photos in a new tab. On a Google Photos tab it shows the panel instead, also after you hid it.
 - The tab title shows the progress, such as "[Bulk Delete: 1,250 moved]", so you can follow a run from the tab strip.

@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Bulk Delete for Google Photos",
-  "short_name": "Bulk Delete",
+  "name": "Bulk Delete for Google Photos（Google 相册批量删除，中文版）",
+  "short_name": "批量删除",
   "version": "1.1.0",
-  "description": "Moves the photos in your Google Photos library to the trash in bulk. Free, no daily limit, nothing leaves your browser.",
-  "homepage_url": "https://github.com/JasonKrijgsman/bulk-delete-for-google-photos",
+  "description": "把 Google 相册照片库里的照片批量移到回收站。免费，没有每日数量限制，数据不出浏览器。",
+  "homepage_url": "https://github.com/rkdawn/bulk-delete-for-google-photos",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -12,7 +12,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Bulk Delete for Google Photos",
+    "default_title": "批量删除（Google 相册）",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png"

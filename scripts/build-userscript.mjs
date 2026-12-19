@@ -15,7 +15,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const REPO_URL = 'https://github.com/JasonKrijgsman/bulk-delete-for-google-photos';
+export const REPO_URL = 'https://github.com/rkdawn/bulk-delete-for-google-photos';
 export const FILE_NAME = 'bulk-delete-for-google-photos.user.js';
 export const OUTPUT = join(ROOT, 'userscript', FILE_NAME);
 
@@ -24,7 +24,7 @@ export const OUTPUT = join(ROOT, 'userscript', FILE_NAME);
 // updates.
 export const LATEST_URL = REPO_URL + '/releases/latest/download/' + FILE_NAME;
 export const ICON_URL =
-  'https://raw.githubusercontent.com/JasonKrijgsman/bulk-delete-for-google-photos/main/extension/icons/icon48.png';
+  'https://raw.githubusercontent.com/rkdawn/bulk-delete-for-google-photos/zh-fix/extension/icons/icon48.png';
 
 // The header fields, in order. @grant none asks the manager for no extra
 // rights, such as its cross-site requests or its storage: the script gets the

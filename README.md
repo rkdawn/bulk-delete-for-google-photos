@@ -1,229 +1,208 @@
-# Bulk Delete for Google Photos
+# Bulk Delete for Google Photos（Google 相册批量删除，中文版）
 
-**Move all the photos in your Google Photos library to the trash, about 750 a minute. Free, no daily limit, and nothing leaves your browser.**
+**把 Google 相册照片库里的照片批量移到回收站，每分钟约 750 张。免费，没有每日数量限制，数据不出浏览器。**
 
-[![Latest release](https://img.shields.io/github/v/release/JasonKrijgsman/bulk-delete-for-google-photos)](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/releases/latest)
-[![CI status](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/actions/workflows/ci.yml/badge.svg)](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/actions/workflows/ci.yml)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![最新版本](https://img.shields.io/github/v/release/rkdawn/bulk-delete-for-google-photos)](https://github.com/rkdawn/bulk-delete-for-google-photos/releases/latest)
+[![许可：MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-<img src="docs/images/panel-running.png" width="384" alt="The Bulk Delete panel during a run, moving photos to the trash">
+> 基于 [JasonKrijgsman/bulk-delete-for-google-photos](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos)（MIT）的简体中文版。原项目只提供英文界面，本仓库在原项目基础上增加了简体中文界面，并补全了中文安全词。
 
-Google Photos has no "select all" and no "delete all" button, so a mass delete means clicking thousands of checkboxes. Paid extensions sell a "delete all" button, and their free versions stop after a few hundred photos a day. This one is free and open source, and it keeps going until it is done. It ticks your photos for you and moves them to the trash in batches of up to 250. On a real account it moved 2,903 photos in four minutes.
+[下载最新版扩展包](https://github.com/rkdawn/bulk-delete-for-google-photos/releases/latest/download/bulk-delete-for-google-photos-1.1.0-zh.zip)
 
-Use it as an extension in Chrome, Edge, Brave and other Chromium browsers, or as a userscript in Firefox and other browsers. More on the [website](https://jasonkrijgsman.github.io/bulk-delete-for-google-photos/).
+---
 
-## Quick start
+## 快速开始
 
-1. Download [bulk-delete-for-google-photos.zip](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/releases/latest/download/bulk-delete-for-google-photos.zip) and unzip it.
-2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder.
-3. Open [photos.google.com](https://photos.google.com). In the panel at the bottom right, click **Move to trash**, then **Yes, move them**.
+1. 下载 [扩展包](https://github.com/rkdawn/bulk-delete-for-google-photos/releases/latest/download/bulk-delete-for-google-photos-1.1.0-zh.zip)，解压。
+2. 打开 `chrome://extensions`（Edge 为 `edge://extensions`），开启**开发者模式**，点击**加载已解压的扩展程序**，选解压后的文件夹。
+3. 打开 [photos.google.com](https://photos.google.com)。在右下角的面板里，点击**移至回收站**，再点**是，移动它们**。
 
-It only moves photos to the trash. You decide when to empty it.
+它只把照片移到回收站。何时清空回收站，由你自己决定。
 
-## Install
+## 安装
 
-### Chrome, Edge, Brave and other Chromium browsers
+### Chrome、Edge、Brave 等 Chromium 内核浏览器
 
-It is not in the Chrome Web Store, so you load it yourself:
+扩展没有上架 Chrome 应用商店，需要自行加载：
 
-1. Download [bulk-delete-for-google-photos.zip](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/releases/latest/download/bulk-delete-for-google-photos.zip) from the [latest release](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/releases/latest) and unzip it. Or clone this repository.
-2. Open `chrome://extensions` (`edge://extensions` in Edge, `brave://extensions` in Brave).
-3. Turn on **Developer mode**.
-4. Click **Load unpacked** and pick the unzipped folder. In a clone, pick the `extension` folder.
+1. 从 [Releases 页面](https://github.com/rkdawn/bulk-delete-for-google-photos/releases/latest) 下载 `bulk-delete-for-google-photos-1.1.0-zh.zip`，解压。
+2. 打开 `chrome://extensions`（Edge 为 `edge://extensions`，Brave 为 `brave://extensions`）。
+3. 开启**开发者模式**。
+4. 点击**加载已解压的扩展程序**，选解压后的文件夹。
 
-Chrome puts its button in the extensions menu, behind the puzzle piece. Pin it there to keep it in the toolbar. On Google Photos the button shows the panel. Anywhere else it opens Google Photos in a new tab.
+扩展的图标在浏览器右上角的“扩展程序”菜单里（拼图图标），可以把它固定到工具栏。在 Google 相册页面点击该图标会显示面板，在其他页面点击会打开 Google 相册。
 
-To update, unzip the new ZIP over the old folder. Then click the reload arrow on the extension's card in `chrome://extensions`. The [Releases page](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/releases) also has a ZIP with the version in its name, and a SHA-256 file for each ZIP.
+更新方法：把新 ZIP 解压覆盖到原来的文件夹，然后在扩展管理页面点击该扩展卡片上的刷新按钮。
 
-### Firefox, or any browser with a userscript manager
+### Firefox，或安装了用户脚本管理器的浏览器
 
-1. Install a userscript manager, such as [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/).
-2. Click **[Install the userscript](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/releases/latest/download/bulk-delete-for-google-photos.user.js)**. The manager shows the script and offers to install it.
-3. Open [photos.google.com](https://photos.google.com). The panel appears at the bottom right.
+1. 安装用户脚本管理器，例如 [Tampermonkey](https://www.tampermonkey.net/) 或 [Violentmonkey](https://violentmonkey.github.io/)。
+2. 点击 [安装用户脚本](https://github.com/rkdawn/bulk-delete-for-google-photos/releases/latest/download/bulk-delete-for-google-photos.user.js)，管理器会显示脚本并提示安装。
+3. 打开 [photos.google.com](https://photos.google.com)，面板出现在右下角。
 
-The userscript is `extension/remover.js` with a userscript header on top. It runs only on photos.google.com and asks the manager for no extra rights (`@grant none`). The manager can keep it up to date. Use the extension or the userscript, not both. The userscript is new in version 1.1.0; if it does not start in your browser, [report a bug](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/issues/new?template=bug_report.yml).
+用户脚本只在 photos.google.com 上运行，不申请任何额外权限（`@grant none`）。扩展和用户脚本二选一，不要同时使用。
 
-In Chrome, Edge and Brave, a userscript manager also needs **Allow User Scripts** turned on in its extension details (Chrome 138 and later; older versions use Developer mode).
+在 Chrome、Edge、Brave 中，用户脚本管理器还需要在扩展详情里开启**允许用户脚本**（Chrome 138 及以上；旧版本使用开发者模式）。
 
-### Without installing
+### 不安装，直接运行
 
-You can also paste `extension/remover.js` into the browser console on photos.google.com (press F12, then open Console). Chrome asks you to type `allow pasting` first. Read the script before you paste it. Never paste code you do not trust into a console.
+也可以把 `extension/remover.js` 的内容粘贴到 photos.google.com 页面的浏览器控制台（按 F12，打开 Console）。Chrome 会要求先输入 `allow pasting`。粘贴前请先阅读代码，不要把不信任的代码粘贴到控制台。
 
-## How to use
+## 使用方法
 
-1. Open [photos.google.com](https://photos.google.com) and sign in to the account you want to clean up.
-2. Close any Google pop-up, such as a storage warning.
-3. Find the panel at the bottom right. If you hid it, click **Bulk Delete** there, or click the extension's button in the toolbar.
-4. Check the account in the panel. The photos come from that account.
-5. Enter how many photos to move, or leave the box empty to move all of them.
-6. Click **Move to trash**, then **Yes, move them**.
-7. Keep the tab open and in front until the panel says it is done. It pauses while the tab is hidden, because Chrome hardly draws a hidden tab.
-8. To delete the photos for good, open the trash in Google Photos and empty it yourself.
+1. 打开 [photos.google.com](https://photos.google.com)，登录要清理的账号。
+2. 关闭 Google 的弹窗，例如存储空间提示。
+3. 找到右下角的面板。如果之前隐藏了面板，点击右下角的**批量删除**，或点击工具栏上的扩展图标。
+4. 核对面板显示的账号，照片将从这个账号中移出。
+5. 输入要移动的照片数量，留空表示移动全部照片。
+6. 点击**移至回收站**，再点**是，移动它们**。
+7. 保持标签页打开并置于前台，直到面板显示已完成。标签页处于后台时工具会暂停，因为浏览器几乎不渲染后台标签页。
+8. 要彻底删除照片，请在 Google 相册中打开回收站并自行清空。
 
-While it runs, the panel shows how many photos it moved and how fast. The tab title shows the count too. At the end, the panel shows the total and the time it took.
+运行期间，面板显示已移动的照片数量和速度，标签页标题也会显示数量。结束后，面板显示总数和用时。
 
-It moves about 750 photos a minute. Its first real run emptied a Library of 2,903 photos in four minutes, then an Archive of 86.
+**停止**按钮可以安全地结束运行。在批次到达“移至回收站”按钮之前，它会先清除选中状态；如果 Google 已开始移动某一批，它会让这一批完成并计入总数。
 
-**Stop** ends the run safely. Before a batch reaches the trash button, it clears the selection. Once Google is moving a batch, it lets that batch finish and counts it.
+如需清理归档中的照片，先打开**归档**页面，再执行同样的操作。
 
-Google's confirm dialog says the photos will be removed from your Google account, your backed-up devices and the places you shared them. That is how Google words a move to the trash. The photos go to the trash, and Google says so at the bottom of the page.
+## 它会做什么
 
-To clean up archived photos, open **Archive** first and do the same.
+- 从照片库或归档页的顶部开始，逐张勾选照片，和你手动操作一样。
+- 点击 Google 相册的“移至回收站”按钮并确认，每批最多 250 张。
+- 达到设定的数量或没有照片可移动时停止。
 
-## What it does
+## 它绝不会做什么
 
-- It ticks the photos in your Library or Archive, from the top down, the same way you would.
-- It clicks the Google Photos trash button and confirms, in batches of up to 250 photos.
-- It stops at the number you set, or when nothing is left.
+- **从不清空回收站。** 照片在回收站保留 30 天，期间可以恢复。参见 [Google 帮助](https://support.google.com/photos/answer/6128858)。
+- **不在照片库和归档页以外点击任何东西。** 页面或登录账号变化时会停止。
+- **从不点击涉及清空回收站或永久删除的按钮，也从不确认这类对话框。** 它能识别约 30 种语言中的这类文字。
+- **不向任何地方发送数据，不发起网络请求。** 它只在 photos.google.com 上运行。
 
-## What it never does
+## 常见问题
 
-- It never empties the trash. Your photos stay in the trash for 30 days, and you can restore them from there. Google cut this from 60 days in September 2026; see [Google's help](https://support.google.com/photos/answer/6128858).
-- It clicks nothing unless the page is your Library or your Archive. It stops when the page or the signed-in account changes.
-- It never clicks a button, and never confirms a dialog, that speaks of emptying the trash or deleting for good. It recognises those words in about 30 languages.
-- It sends nothing anywhere and makes no network requests. It only runs on photos.google.com; Chrome lists that site as the one it can read and change.
+### 能一次删除所有 Google 相册照片吗？
 
-## Compared with paid extensions
+可以。数量框留空，它会把照片库里的所有照片移到回收站，每次最多 250 张，直到没有照片为止。然后打开**归档**页面重复操作。要彻底删除，请在 Google 相册中清空回收站。
 
-Paid extensions sell a "delete all" button, and their free versions stop after a few hundred photos a day. This one is different:
+### 删除是永久性的吗？
 
-- **Free.** No paid version, no trial and no licence key.
-- **No daily limit.** It keeps going until your Library is empty.
-- **Open source.** MIT licence. All the work happens in one file that you can read before you use it.
-- **No account.** There is nothing to sign up for.
-- **No tracking.** No analytics and no network requests. Nothing leaves your browser.
+不是。它只把照片移到回收站，从不清空回收站。Google 会把照片保留 30 天，在此期间可以恢复。30 天后，或你手动清空回收站时，照片才会被彻底删除。
 
-## FAQ
+### 会同时删除手机里的照片吗？
 
-### Can I delete all my Google Photos at once?
+有可能。在 Google 相册中删除照片时，Google 也会从已开启该账号备份功能的 Android 手机、iPhone 和 iPad 上移除这些照片。参见 [Google 帮助](https://support.google.com/photos/answer/6128858)。如需保留副本，请先用 [Google Takeout](https://takeout.google.com/) 下载照片。
 
-Yes. Leave the number box empty, and it moves every photo in your Library to the trash, up to 250 at a time, until nothing is left. Then open **Archive** and do the same there. To delete the photos for good, empty the trash in Google Photos.
+### 它会上传数据或跟踪我吗？
 
-### Is it permanent?
+不会。它不发起网络请求，没有任何统计代码，只在你自己的浏览器里点击 photos.google.com 上的按钮，和你手动点击一样。扩展不申请任何权限。
 
-No. It only moves photos to the trash, and it never empties the trash. Google keeps them there for 30 days, and you can restore them until then. Google deletes them for good after 30 days, or when you empty the trash yourself.
+### 真的免费吗？
 
-### Will it delete the photos from my phone too?
+是的。没有付费版本，也没有每日数量限制。开放源代码，使用 MIT 许可。
 
-It can. When you delete a photo in Google Photos, Google also removes it from the Android phones, iPhones and iPads that have Google Photos installed with backup turned on for that account. See [Google's help](https://support.google.com/photos/answer/6128858). The confirm dialog of Google Photos warns about this too. To keep copies, download your photos first with [Google Takeout](https://takeout.google.com/).
+### 为什么 Google 相册没有“全部删除”按钮？
 
-### Does it upload anything or track me?
+Google 没有提供这个功能。在网页上，你可以勾选某一天的照片，或勾选一张后按住 Shift 点击另一张来选择两者之间的所有照片。照片数量很多时，仍然需要大量滚动和点击。这个工具替你完成勾选，每批最多 250 张，并在每批操作前核对 Google 显示的数量。
 
-No. It makes no network requests and has no analytics. It only clicks buttons on photos.google.com, in your own browser, the same buttons you would click. The extension asks for no permissions: Chrome lists photos.google.com as the one site it can read and change. The tests check the code for network calls.
+### 如何释放 Google 存储空间？
 
-### Is it really free?
+Google 相册、Gmail 和 Google 云端硬盘共用 Google 存储空间。要释放照片占用的空间：
 
-Yes. There is no paid version and no daily limit. It is open source under the MIT licence.
+1. 用这个工具把照片移到回收站，照片库和归档页都要处理。
+2. 在 Google 相册中清空回收站，这一步才会真正删除照片。否则 Google 会在 30 天后删除。
+3. 在 [one.google.com/storage](https://one.google.com/storage) 查看存储空间。Google 说明，一次删除大量照片后，可能需要一段时间空间才会释放。
 
-### Which languages does it work in?
+### 为什么每次只删 250 张？
 
-It was tested live on the Dutch interface of Google Photos. It knows the word for "trash" in more than 30 languages. If it cannot find a button in your language, it asks you to click that button once. See [Languages](#languages).
+250 是每一批的数量，不是总数上限。数量框留空时，它一批接一批连续处理，直到没有照片为止，不需要重复操作。每批 250 张是一个保守的批次大小：每批操作前都要核对 Google 显示的选中数量，批次越小，核对越可靠。
 
-### Why does Google Photos have no "delete all" button?
+## 语言
 
-Google has not added one. On the web you can tick a whole day, or tick one photo and Shift-click another to select everything between them. With thousands of photos, that still means a lot of scrolling and clicking. This tool does the ticking for you, in batches of up to 250, and checks Google's count before each batch.
+面板的显示语言跟随浏览器语言：浏览器语言列表中有中文时显示中文，否则显示英文。
 
-### How do I free up Google storage?
+- 它通过按钮上的文字找到“移至回收站”按钮，认识 30 多种语言中“回收站”的说法，包括“回收站”“垃圾桶”等。
+- 它通过 Google 对话框按钮上的内部代码找到确认按钮。
+- 如果找不到你所用语言的按钮，它会请你点击一次该按钮，第一批成功后记住它。面板中的**忘记已学习的按钮**可以清除这些记录。
 
-Google Photos, Gmail and Google Drive share your Google storage. To free the space your photos take:
+如果你的语言不能正常工作，请[提交问题](https://github.com/rkdawn/bulk-delete-for-google-photos/issues)并说明 Google 相册的界面语言。
 
-1. Move them to the trash with this tool, in your Library and in your Archive.
-2. Empty the trash in Google Photos. That deletes them for good. Otherwise Google does it after 30 days.
-3. Check your storage at [one.google.com/storage](https://one.google.com/storage). Google says that when you delete many photos at once, it can take some time before the space is freed.
+## 常见问题排查
 
-## Languages
-
-It was tested on the Dutch interface of Google Photos.
-
-- It finds the trash button by its label. It knows the word for "trash" in more than 30 languages.
-- It finds the confirm button by a code Google puts on the buttons of its dialogs. On the Dutch interface that code is not text, so it is likely the same in other languages; that has not been checked.
-- If it cannot find a button in your language, it asks you to click that button once. It remembers your click after the first batch works. **Forget learned buttons** in the panel clears what it learned.
-
-If it does not work in your language, [report a bug](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/issues/new?template=bug_report.yml) and name your interface language.
-
-## Troubleshooting
-
-| Message or problem | What to do |
+| 面板提示或问题 | 处理方法 |
 |---|---|
-| The panel does not appear | Reload the page. If you hid the panel, click **Bulk Delete** at the bottom right. Check that the extension is turned on in `chrome://extensions`. For the userscript, check that the manager and the script are turned on, and see the note on **Allow User Scripts** under [Install](#firefox-or-any-browser-with-a-userscript-manager). |
-| Open your Photos library or your Archive first | It only works on those two pages. Go to [photos.google.com](https://photos.google.com) for the Library, or [photos.google.com/archive](https://photos.google.com/archive) for the Archive. |
-| Could not see which Google account is signed in | Reload the page, then start again. |
-| Close the Google Photos pop-up first | Close the pop-up, then start again. |
-| Paused while this tab is hidden | Bring the tab back to the front. It goes on by itself. |
-| It asks you to click the trash button, or the button in the Google dialog | It does not know that button in your language yet. Click it once. It remembers the button after the first batch works. |
-| Could not read how many photos Google selected | Nothing from that batch was moved. Check that no photos are still selected. Open an issue and name your interface language. |
-| Google selected more photos than planned | Nothing from that batch was moved. Start again. |
-| The page or the account changed | It stopped on purpose. Go back to the Library or Archive and start again. |
-| More than one Google dialog opened | Nothing was confirmed. Close the dialogs, then start again. |
-| The Google dialog speaks of emptying the trash or deleting for good | Nothing was confirmed, on purpose: this tool never deletes for good. Read Google's dialog yourself. Then open an issue and name your interface language. |
-| Google did not remove all photos from the last batch | Google may be slowing you down. Wait a while, then start again. |
-| Any other message | Reload the page and start again. If it happens again, report a bug. |
+| 面板没有出现 | 刷新页面。如果隐藏了面板，点击右下角的**批量删除**。在 `chrome://extensions` 中确认扩展已开启。使用用户脚本时，确认管理器和脚本都已开启，并查看“安装”一节中关于**允许用户脚本**的说明。 |
+| 请先打开 Google 相册的照片库或归档页 | 它只在这两个页面工作。照片库：[photos.google.com](https://photos.google.com)；归档：[photos.google.com/archive](https://photos.google.com/archive)。 |
+| 无法识别当前登录的 Google 账号 | 刷新页面后重试。 |
+| 请先关闭 Google 相册的弹出窗口 | 关闭弹窗后重试。 |
+| 标签页处于后台，已暂停 | 把标签页切回前台，它会自动继续。 |
+| 请点击一次“移至回收站”按钮 | 它还不认识你所用语言的这个按钮。点击一次，第一批成功后它会记住。 |
+| 无法读取 Google 已选择的照片数量 | 这一批没有移动任何照片。确认没有照片仍处于选中状态，然后[提交问题](https://github.com/rkdawn/bulk-delete-for-google-photos/issues)并说明界面语言。 |
+| Google 选中的照片多于计划数量 | 这一批没有移动任何照片。重新开始。 |
+| 页面或账号发生了变化 | 它主动停止了。回到照片库或归档页重新开始。 |
+| 打开了多个 Google 对话框 | 没有确认任何操作。关闭对话框后重新开始。 |
+| 该 Google 对话框涉及清空回收站或永久删除 | 没有确认任何操作，这是有意为之：这个工具从不永久删除。请自己阅读 Google 的对话框，然后[提交问题](https://github.com/rkdawn/bulk-delete-for-google-photos/issues)。 |
+| Google 没有移除上一批次的全部照片 | Google 可能暂时限制了操作。稍等片刻后重试。 |
+| 其他提示 | 刷新页面后重试。如果再次出现，请提交问题。 |
 
-Google changes its pages from time to time. If it stops working, [report a bug](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/issues/new?template=bug_report.yml).
+Google 会不定期改版页面。如果工具不能正常工作，请[提交问题](https://github.com/rkdawn/bulk-delete-for-google-photos/issues)。
 
-## Report a problem
+### 遇到问题时如何查看日志
 
-[Open a bug report](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/issues/new?template=bug_report.yml). The form asks for:
+面板下方深灰色区域是运行日志，记录了每一步操作，例如 `第 3 批：移动了 250 张，累计 750 张。`。也可以按 F12 打开浏览器控制台（Console），查找以 `[Bulk Delete for Google Photos]` 开头的行。
 
-- your browser and its version,
-- how you installed it: the extension or the userscript,
-- the language of your Google Photos interface,
-- what the panel said, and the log lines from the grey box in the panel.
+提交问题时，请一并提供：
 
-**Leave out your email address.** The panel shows your account, and the first log line names it.
+- 浏览器及版本
+- 安装方式：扩展或用户脚本
+- Google 相册的界面语言
+- 面板显示的提示和日志内容
 
-Ideas are welcome too: [suggest a feature](https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/issues/new?template=feature_request.yml).
+**请不要提供你的邮箱地址。** 面板会显示你的账号，日志第一行也包含账号，粘贴前请删除。
 
-## How it works
+## 工作原理
 
-`extension/remover.js` does all the work. It has three parts:
+`extension/remover.js` 完成全部工作，包含三个部分：
 
-- **The runner** holds the procedure: select a batch, check the count Google shows, click the trash button, confirm, then check that the photos are gone.
-- **The page adapter** finds things by the structure of the page, not by the class names Google generates. A photo checkbox is a checkbox that sits next to exactly one link to a photo. Every click on a Google Photos element goes through one function, which refuses off the Library and the Archive.
-- **The panel** is the small window at the bottom right.
+- **运行器**负责流程：选择一批照片，核对 Google 显示的数量，点击“移至回收站”，确认，然后检查照片是否已移除。
+- **页面适配器**通过页面结构查找元素，不依赖 Google 生成的类名，因为类名会随时改变。照片复选框的判断依据是：紧挨着恰好一个照片链接的复选框。所有对 Google 相册元素的点击都经过同一个函数，该函数会拒绝在照片库和归档页以外点击。
+- **面板**是右下角的小窗口。
 
-`extension/background.js` only runs the toolbar button. On a Google Photos tab it asks the panel to show itself. Anywhere else it opens Google Photos in a new tab. It needs no permissions for that.
+`extension/background.js` 只负责工具栏按钮。在 Google 相册页面，它让面板显示出来；在其他页面，它在新标签页打开 Google 相册。
 
-The userscript is the same `remover.js` with a userscript header on top.
+用户脚本和扩展使用的是同一个 `remover.js`，只是多了一个用户脚本头。
 
-It checks its own work:
+它会核对自己的操作：
 
-- It only clicks on the page and in the account you confirmed. If either changes, it stops.
-- Before each batch it reads the count Google shows. If it cannot read the count, or the count is higher than planned, it clears the selection and stops.
-- It only confirms a dialog that stays the only new one for 1.5 seconds, and that has both Google's confirm and cancel codes.
-- After confirming, the selection must disappear. Then photos must show at the top of the grid again, and none of them may be from that batch.
-- It never clicks the select-all box of a day, because one click there can select hundreds of photos.
+- 它只在确认过的页面和账号中点击，任何一项发生变化都会停止。
+- 每批操作前读取 Google 显示的选中数量。读不到数量，或数量多于计划数量时，它会清除选中状态并停止。
+- 它只确认满足以下条件的对话框：在 1.5 秒内是唯一新出现的对话框，并且同时带有 Google 的确认代码和取消代码。
+- 确认后，选中状态必须消失。然后照片库顶部必须重新显示照片，且其中不能有刚处理的那一批。
+- 它从不点击某一天的“全选”框，因为一次点击就可能选中几百张照片。
 
-## Development
+## 开发
 
-The extension has no build step. The `extension` folder is the product.
+扩展没有构建步骤，`extension` 文件夹就是成品。
 
 ```
 npm test
 ```
 
-This runs the unit tests and, when Chrome is installed, a headless run against `test/fixture/photos.html`. That page copies the structure of the Google Photos library page. Its scenarios include a decoy trash button outside the top bar, a right-to-left layout, an "Empty trash" button, dialogs that would empty the trash or delete for good, a pop-up next to the confirm dialog and a number badge in the top bar. Set `CHROME_PATH` when Chrome is not found.
+这会运行单元测试，并在装有 Chrome 时用无头浏览器对 `test/fixture/photos.html` 进行端到端测试。该页面复制了 Google 相册照片库页面的结构。没有 Chrome 时，通过 `CHROME_PATH` 指定浏览器路径。
 
-The userscript in `userscript/` is built from `extension/remover.js` and the version in the manifest. After you change either, build it again and commit it:
+`userscript/` 中的用户脚本由 `extension/remover.js` 和 manifest 中的版本生成。修改任一文件后，重新生成并提交：
 
 ```
 npm run build:userscript
 ```
 
-A test fails when the committed userscript is out of date.
+提交的用户脚本与生成结果不一致时，测试会失败。
 
-To draw the icons again: `python scripts/make-icons.py`.
+重新绘制图标：`python scripts/make-icons.py`。
 
-To publish a release, follow the steps in [AGENTS.md](AGENTS.md#release).
+## 与 Google 无关
 
-## Website
+Google Photos 是 Google LLC 的商标。本项目与 Google 没有关联，也未获得 Google 的认可或赞助。
 
-[jasonkrijgsman.github.io/bulk-delete-for-google-photos](https://jasonkrijgsman.github.io/bulk-delete-for-google-photos/)
-
-## Not affiliated with Google
-
-Google Photos is a trademark of Google LLC. This project is not affiliated with, sponsored by or endorsed by Google.
-
-## Licence
+## 许可
 
 [MIT](LICENSE)

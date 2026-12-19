@@ -1,18 +1,18 @@
 // ==UserScript==
-// @name         Bulk Delete for Google Photos
-// @namespace    https://github.com/JasonKrijgsman/bulk-delete-for-google-photos
+// @name         Bulk Delete for Google Photos（Google 相册批量删除，中文版）
+// @namespace    https://github.com/rkdawn/bulk-delete-for-google-photos
 // @version      1.1.0
-// @description  Moves the photos in your Google Photos library to the trash in bulk. Free, no daily limit, nothing leaves your browser.
+// @description  把 Google 相册照片库里的照片批量移到回收站。免费，没有每日数量限制，数据不出浏览器。
 // @match        https://photos.google.com/*
 // @grant        none
 // @run-at       document-idle
 // @noframes
 // @license      MIT
-// @homepageURL  https://github.com/JasonKrijgsman/bulk-delete-for-google-photos
-// @supportURL   https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/issues
-// @icon         https://raw.githubusercontent.com/JasonKrijgsman/bulk-delete-for-google-photos/main/extension/icons/icon48.png
-// @downloadURL  https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/releases/latest/download/bulk-delete-for-google-photos.user.js
-// @updateURL    https://github.com/JasonKrijgsman/bulk-delete-for-google-photos/releases/latest/download/bulk-delete-for-google-photos.user.js
+// @homepageURL  https://github.com/rkdawn/bulk-delete-for-google-photos
+// @supportURL   https://github.com/rkdawn/bulk-delete-for-google-photos/issues
+// @icon         https://raw.githubusercontent.com/rkdawn/bulk-delete-for-google-photos/zh-fix/extension/icons/icon48.png
+// @downloadURL  https://github.com/rkdawn/bulk-delete-for-google-photos/releases/latest/download/bulk-delete-for-google-photos.user.js
+// @updateURL    https://github.com/rkdawn/bulk-delete-for-google-photos/releases/latest/download/bulk-delete-for-google-photos.user.js
 // ==/UserScript==
 
 /*
@@ -26,7 +26,7 @@
  * Use it as a browser extension (see README.md), or paste this whole file into
  * the browser console on photos.google.com.
  *
- * MIT licence. https://github.com/JasonKrijgsman/bulk-delete-for-google-photos
+ * MIT licence. https://github.com/rkdawn/bulk-delete-for-google-photos
  * Not affiliated with or endorsed by Google.
  */
 (function (root) {
@@ -34,9 +34,11 @@
 
   const VERSION = '1.1.0';
   const NAME = 'Bulk Delete for Google Photos';
+  // What the panel is called in the panel itself. Chinese users see Chinese.
+  const ZH_NAME = '批量删除';
   const PANEL_ID = 'bulk-delete-for-google-photos';
   const STORE_PREFIX = 'bulkDeleteForGooglePhotos.';
-  const REPO_URL = 'https://github.com/JasonKrijgsman/bulk-delete-for-google-photos';
+  const REPO_URL = 'https://github.com/rkdawn/bulk-delete-for-google-photos';
 
   // Google Photos keeps its top bar, and the selection bar that replaces it,
   // in the top 64 CSS pixels. Buttons lower on the page are never clicked.
@@ -1206,7 +1208,7 @@
 
     const panel = h(doc, 'div', { id: PANEL_ID, style: STYLE.panel });
     const pill = h(doc, 'button', { type: 'button', style: STYLE.pill, text: t.pill });
-    const card = h(doc, 'div', { style: STYLE.card, role: 'region', 'aria-label': NAME });
+    const card = h(doc, 'div', { style: STYLE.card, role: 'region', 'aria-label': lang === 'zh' ? ZH_NAME : NAME });
     pill.addEventListener('click', function () { setCollapsed(false); });
     panel.appendChild(pill);
     panel.appendChild(card);
@@ -1219,7 +1221,7 @@
     function log(line) {
       logLines.push(line);
       if (logLines.length > 30) logLines.shift();
-      if (win.console && win.console.log) win.console.log('[' + NAME + '] ' + line);
+      if (win.console && win.console.log) win.console.log('[' + (lang === 'zh' ? ZH_NAME : NAME) + '] ' + line);
       if (logEl) {
         logEl.textContent = logLines.join('\n');
         logEl.scrollTop = logEl.scrollHeight;
@@ -1489,7 +1491,7 @@
       card.style.display = collapsed ? 'none' : 'block';
       if (collapsed) return;
       const header = h(doc, 'div', { style: STYLE.header }, [
-        h(doc, 'span', { style: STYLE.title, text: NAME }),
+        h(doc, 'span', { style: STYLE.title, text: lang === 'zh' ? ZH_NAME : NAME }),
         view === 'running' || view === 'confirm'
           ? h(doc, 'span', { text: '' })
           : button(t.hide, STYLE.link, function () { setCollapsed(true); })

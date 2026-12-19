@@ -13,7 +13,7 @@ const { pathToFileURL } = require('node:url');
 
 const root = path.join(__dirname, '..');
 const userscriptPath = path.join(root, 'userscript', 'bulk-delete-for-google-photos.user.js');
-const REPO = 'https://github.com/JasonKrijgsman/bulk-delete-for-google-photos';
+const REPO = 'https://github.com/rkdawn/bulk-delete-for-google-photos';
 const LATEST = REPO + '/releases/latest/download/bulk-delete-for-google-photos.user.js';
 
 // Git can check text files out with CRLF line endings. Those are not content.
@@ -64,8 +64,9 @@ test('the userscript header names the script, its version and its pages', () => 
     assert.equal((fields[key] || []).length, 1, '@' + key + ' appears once');
     return fields[key][0];
   };
-  assert.equal(one('name'), 'Bulk Delete for Google Photos');
   assert.equal(one('name'), manifest.name);
+  assert.match(one('name'), /Bulk Delete for Google Photos/);
+  assert.match(one('name'), /中文版/);
   assert.equal(one('namespace'), REPO);
   assert.equal(one('version'), manifest.version);
   assert.equal(one('description'), manifest.description);
@@ -75,8 +76,8 @@ test('the userscript header names the script, its version and its pages', () => 
   assert.equal(one('license'), 'MIT');
   assert.equal(one('homepageURL'), REPO);
   assert.equal(one('supportURL'), REPO + '/issues');
-  assert.match(one('icon'), /^https:\/\/raw\.githubusercontent\.com\/JasonKrijgsman\/bulk-delete-for-google-photos\/main\/extension\/icons\/icon\d+\.png$/);
-  assert.ok(fs.existsSync(path.join(root, one('icon').split('/main/')[1])), 'the icon file exists');
+  assert.match(one('icon'), /^https:\/\/raw\.githubusercontent\.com\/rkdawn\/bulk-delete-for-google-photos\/zh-fix\/extension\/icons\/icon\d+\.png$/);
+  assert.ok(fs.existsSync(path.join(root, one('icon').split('/zh-fix/')[1])), 'the icon file exists');
   assert.equal(one('downloadURL'), LATEST);
   assert.equal(one('updateURL'), LATEST);
 });

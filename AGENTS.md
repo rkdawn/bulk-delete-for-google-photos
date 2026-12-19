@@ -6,6 +6,10 @@ Context for any agent that works in this repository.
 
 A browser extension, also usable as a userscript or a console script, that moves photos from a Google Photos Library or Archive to the trash in bulk. One file does the work: `extension/remover.js`.
 
+This is the Chinese edition of JasonKrijgsman/bulk-delete-for-google-photos. Upstream is at https://github.com/JasonKrijgsman/bulk-delete-for-google-photos. The panel follows the browser language: Chinese when the browser lists Chinese, English everywhere else. The texts of the panel are in `UI.en` and `UI.zh` in `remover.js`; the messages are in `MESSAGES` and `ZH`. When you add a user-visible text, add it to both languages.
+
+The Chinese edition also has Chinese texts in the manifest (`name`, `short_name`, `description`, `default_title`), in the README, in the CHANGELOG and in the issue templates. Keep them Chinese.
+
 ## Rules
 
 - Only ever move photos to the trash. Never empty the trash and never delete anything permanently.
@@ -30,15 +34,11 @@ A browser extension, also usable as a userscript or a console script, that moves
 - `userscript/bulk-delete-for-google-photos.user.js`: the userscript. It is `remover.js` with a userscript header. Generated.
 - `scripts/build-userscript.mjs`: writes the userscript. Run it with `npm run build:userscript`.
 - `scripts/make-icons.py`: draws the icons, with no dependencies.
-- `scripts/render/`: a made-up photo library with the real panel, used only to render the pictures in `docs/images/` in headless Chrome.
 - `test/runner.test.js`: unit tests with a fake library.
 - `test/userscript.test.js`: fails when the committed userscript differs from what the build script writes, or when its header is wrong.
 - `test/e2e.test.js` and `test/fixture/`: a headless Chrome run against a page that copies the structure of the real library page.
-- `docs/`: the website, served by GitHub Pages at https://jasonkrijgsman.github.io/bulk-delete-for-google-photos/. The README uses its screenshots in `docs/images/`.
-- `docs/13eeca9cd22f8caf762839933739d561.txt`: the IndexNow key. It proves to Bing and other IndexNow engines that we own the site. It is public on purpose. Keep it. After a change to the website, submit the changed URLs to `https://api.indexnow.org/indexnow` with this key and this file as the `keyLocation`.
-- Crawlers read `robots.txt` only at the root of a host, so they never see `docs/robots.txt`. Submit the sitemap by hand in Google Search Console and Bing Webmaster Tools.
 - `.github/workflows/ci.yml`: tests on every push and pull request, and the release on a tag.
-- `.github/ISSUE_TEMPLATE/`: the bug report and feature request forms, and a link to the website.
+- `.github/ISSUE_TEMPLATE/`: the bug report and feature request forms, in Chinese.
 
 ## Tests
 

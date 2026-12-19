@@ -2,11 +2,11 @@
   "name": "bulk-delete-for-google-photos",
   "version": "1.1.0",
   "private": true,
-  "description": "Moves the photos in your Google Photos library to the trash in bulk. Free, no daily limit.",
+  "description": "把 Google 相册照片库里的照片批量移到回收站。免费，没有每日数量限制。",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JasonKrijgsman/bulk-delete-for-google-photos.git"
+    "url": "https://github.com/rkdawn/bulk-delete-for-google-photos.git"
   },
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
